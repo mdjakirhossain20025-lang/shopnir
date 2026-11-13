@@ -1,6 +1,308 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>🕌 ইসলামিক ও ধর্মীয় বই | বইপাঠ</title><meta name="description" content="জ্ঞান, আত্মশুদ্ধি ও জীবনচর্চার জন্য নির্বাচিত বই।"><link rel="stylesheet" href="static/style.css"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon.png">
-</head><body>
-<header class="site-header"><div class="container nav-wrap"><a class="logo" href="book.html">📚 <b>বইপাঠ</b></a><nav class="desktop-nav"><a href="book.html">Home</a><a href="books.html">Books</a><a href="islamic.html">🕌 ইসলামিক ও ধর্মীয় বই</a><a href="reviews.html">Reviews</a><a href="blog.html">Blog</a><a href="about.html">About</a></nav><button class="menu-btn">☰</button></div></header>
-<main><section class="page-hero category-hero"><div class="container"><span class="eyebrow">🕌 Selected Collection</span><h1>🕌 ইসলামিক ও ধর্মীয় বই</h1><p>জ্ঞান, আত্মশুদ্ধি ও জীবনচর্চার জন্য নির্বাচিত বই।</p></div></section>
-<section class="section"><div class="container"><div class="subcat-row"><span>কুরআন</span><span>হাদিস</span><span>তাফসির</span><span>সীরাত</span><span>আকিদা</span><span>ফিকহ</span><span>ইসলামের ইতিহাস</span><span>ইসলামিক আত্মউন্নয়ন</span><span>শিশু-কিশোরদের ইসলামিক বই</span></div><div id="categoryBooks" class="book-grid"></div></div></section></main>
-<footer class="footer"><div class="copyright">© 2026 [Website Name] • Original recommendations • Affiliate links may apply</div></footer><script src="static/books.js"></script><script>window.PAGE_CATEGORY="Islamic Knowledge"</script><script src="static/app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🕌 ইসলামিক ও ধর্মীয় বই | বইপাঠ</title>
+  <meta name="description" content="জ্ঞান, আত্মশুদ্ধি ও জীবনচর্চার জন্য নির্বাচিত বই।">
+  <link rel="stylesheet" href="static/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon.png">
+  <style>
+    /* orientation fix & image styling */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+      padding: 0.5rem 0;
+    }
+    .book-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.09), 0 6px 12px rgba(0, 0, 0, 0.05);
+    }
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 2 / 3;          /* portrait book proportion */
+      background: #f4f1ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;            /* fills area, no distortion */
+      object-position: center;      /* keeps focal center */
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .book-card:hover .book-cover img {
+      transform: scale(1.02);
+    }
+    /* fallback / placeholder style */
+    .book-cover .fallback-icon {
+      font-size: 3.5rem;
+      opacity: 0.4;
+      color: #2e5a3a;
+    }
+    .book-info {
+      padding: 1rem 1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+    .book-title {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: #1e2b1c;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .book-author {
+      font-size: 0.85rem;
+      color: #5f6b5a;
+      font-weight: 500;
+      margin: 0;
+    }
+    .book-price {
+      font-weight: 700;
+      color: #2e6b3e;
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+    /* subcategory row */
+    .subcat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      margin-bottom: 2rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #e2e8df;
+    }
+    .subcat-row span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #3f5a3a;
+      background: #edf3ea;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      transition: background 0.15s;
+      cursor: default;
+    }
+    .subcat-row span:hover {
+      background: #d9e6d4;
+    }
+    .category-hero {
+      background: linear-gradient(145deg, #f8fbf7 0%, #edf3ea 100%);
+      padding: 2.5rem 0;
+      text-align: center;
+    }
+    .category-hero .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #4a6b42;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .category-hero h1 {
+      font-size: 2.2rem;
+      margin: 0 0 0.75rem;
+      color: #1b2e18;
+      font-weight: 700;
+    }
+    .category-hero p {
+      font-size: 1.1rem;
+      color: #3d5538;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .section {
+      padding: 2.5rem 0 4rem;
+    }
+    .footer {
+      background: #f1f6ee;
+      padding: 1.5rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #4a5e45;
+      border-top: 1px solid #d8e3d3;
+    }
+    /* header styles (match original) */
+    .site-header {
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+      border-bottom: 1px solid #e7ede4;
+      padding: 0.8rem 0;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #1f3b1a;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .desktop-nav {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .desktop-nav a {
+      text-decoration: none;
+      color: #2b4026;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+    .desktop-nav a:hover {
+      color: #1d7a3c;
+    }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #2b4026;
+    }
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+      .menu-btn {
+        display: block;
+      }
+      .nav-wrap {
+        flex-wrap: nowrap;
+      }
+      .category-hero h1 {
+        font-size: 1.8rem;
+      }
+      .book-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+      }
+    }
+    /* ensure images are not stretched */
+    .book-cover img {
+      object-fit: cover;
+      object-position: center;
+    }
+    /* remove list styles if any */
+    .book-grid {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="book.html">📚 <b>বইপাঠ</b></a>
+      <nav class="desktop-nav">
+        <a href="book.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="islamic.html">🕌 ইসলামিক ও ধর্মীয় বই</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </nav>
+      <button class="menu-btn" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero category-hero">
+      <div class="container">
+        <span class="eyebrow">🕌 Selected Collection</span>
+        <h1>🕌 ইসলামিক ও ধর্মীয় বই</h1>
+        <p>জ্ঞান, আত্মশুদ্ধি ও জীবনচর্চার জন্য নির্বাচিত বই।</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="subcat-row">
+          <span>কুরআন</span>
+          <span>হাদিস</span>
+          <span>তাফসির</span>
+          <span>সীরাত</span>
+          <span>আকিদা</span>
+          <span>ফিকহ</span>
+          <span>ইসলামের ইতিহাস</span>
+          <span>ইসলামিক আত্মউন্নয়ন</span>
+          <span>শিশু-কিশোরদের ইসলামিক বই</span>
+        </div>
+        <div id="categoryBooks" class="book-grid">
+          <!-- 
+            The book card with the image "Sohih_Bokhari_Sharif_1st_10th_Kh.jpg"
+            Orientation fix: using object-fit: cover and aspect-ratio 2/3 to maintain
+            portrait book cover proportions without stretching or cropping inappropriately.
+          -->
+          <div class="book-card">
+            <div class="book-cover">
+              <img 
+                src="Sohih_Bokhari_Sharif_1st_10th_Kh.jpg" 
+                alt="সহীহ বুখারী শরীফ ১ম-১০ম খণ্ড" 
+                loading="lazy"
+                onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\'fallback-icon\'>📘</span>';"
+              >
+            </div>
+            <div class="book-info">
+              <h3 class="book-title">সহীহ বুখারী শরীফ (১ম–১০ম খণ্ড)</h3>
+              <p class="book-author">ইমাম বুখারী (রহ.)</p>
+              <span class="book-price">৳ ১,৮৫০</span>
+            </div>
+          </div>
+          <!-- You can add more book cards here, but only the requested image is included -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="copyright">© 2026 [Website Name] • Original recommendations • Affiliate links may apply</div>
+  </footer>
+
+  <script src="static/books.js"></script>
+  <script>
+    window.PAGE_CATEGORY = "Islamic Knowledge";
+  </script>
+  <script src="static/app.js"></script>
+</body>
+</html>
