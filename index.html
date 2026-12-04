@@ -369,7 +369,10 @@
       </p>
 
       <p>
-        01307731628
+        <a href="https://wa.me/8801307731628?text=Hello%20ShopNir%2C%20I%20need%20help."
+           target="_blank" rel="noopener noreferrer">
+          WhatsApp: 01307731628
+        </a>
       </p>
 
     </div>
@@ -402,7 +405,6 @@ const demoProducts = [
     price:1599,
     old:1902.81,
     img:"assets/images/Kemei_KM_809A_Digital_Electric_R.jpg",
-    affiliate_url:"https://rkmri.co/eoMySI0epMA2/"
   },
 
   {
@@ -411,7 +413,6 @@ const demoProducts = [
     price:625,
     old:650,
     img:"assets/images/hanny.png",
-    affiliate_url:"https://rkmri.co/5pANEy3SAeAy/"
   },
 
   {
@@ -420,7 +421,6 @@ const demoProducts = [
     price: 569,
     old:660.04,
     img:"assets/images/Mens_Multi_function_Anti_theft_U.png",
-    affiliate_url:"https://rkmri.co/lyTSA3eEeoMe/"
   },
 
   {
@@ -429,7 +429,6 @@ const demoProducts = [
     price:4799,
     old:5662,
     img:"assets/images/RIVERSONG_MOTIVE_3_PRO_SW46_Wate.png",
-    affiliate_url:"https://rkmri.co/5AAeN0Nee223/"
   },
 
   {
@@ -438,7 +437,6 @@ const demoProducts = [
     price:339,
     old:396,
     img:"assets/images/ModernPython.png",
-    affiliate_url:"https://rkmri.co/eeeSMyATeymS/"
   },
 
   {
@@ -447,7 +445,6 @@ const demoProducts = [
     price:1799,
     old:2446,
     img:"assets/images/_Jolly_Toon_Cartoon_School_Bag_B.png",
-    affiliate_url:"https://rkmri.co/N2eTM3oNEe2T/"
   },
 
   {
@@ -456,7 +453,6 @@ const demoProducts = [
     price:569,
     old:682,
     img:"assets/images/Girls_ExclusiveFrock-Armaas-a325.png",
-    affiliate_url:"https://rkmri.co/ISmp2I2Il2Ie/"
   },
 
   {
@@ -465,7 +461,6 @@ const demoProducts = [
     price:2839,
     old:3037.50,
     img:"assets/images/Xiaomi_VXNF01_Mini_Room_Heater_V.jpg",
-    affiliate_url:"https://rkmri.co/AeAASSoA3RAM/"
   }
 
 ];
@@ -522,27 +517,17 @@ function renderDemo(){
 
             <a
               class="btn"
-              href="${p.affiliate_url || `product.html?demo=${i}`}"
-              ${p.affiliate_url ? 'target="_blank" rel="nofollow sponsored noopener"' : ''}
+              href="product.html?demo=${i}"
             >
-              ${p.affiliate_url ? 'view ' : 'View'}
+              View
             </a>
 
-            ${p.affiliate_url ? `
-            <a
-              class="btn"
-              href="${p.affiliate_url}"
-              target="_blank"
-              rel="nofollow sponsored noopener"
-            >
-              Add to Cart
-            </a>` : `
             <button
               class="btn"
               onclick="addDemo(${i})"
             >
               Add to Cart
-            </button>`}
+            </button>
 
           </div>
 
